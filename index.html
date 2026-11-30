@@ -3,64 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Kynestra Biosciences research catalog and supplied documentation links">
+  <meta name="description" content="Kynestra Biosciences research catalog with transparent documentation status and supplied COA source links.">
+  <meta property="og:title" content="Kynestra Biosciences | Documentation-first research materials">
+  <meta property="og:description" content="Browse research materials, review documentation status, and prepare a research request.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#101a29">
   <title>Kynestra Biosciences | Research Catalog</title>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./script.js"></script>
 </head>
-<body>
-  <a class="skip" href="#catalog">Skip to catalog</a>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#home"><span class="monogram">K</span><span>KYNESTRA<small>BIOSCIENCES</small></span></a>
-      <nav aria-label="Main"><a href="#catalog">Catalog</a><a href="#verification">Documentation</a><a href="#contact">Contact</a></nav>
-    </div>
-  </header>
-  <main>
-    <section id="home" class="hero">
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <div data-site-header></div>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Documentation-first research materials</p>
+          <h1>Precision begins<br>with <em>clarity.</em></h1>
+          <p class="lead">Browse the Kynestra research catalog, review supplied documentation sources, and prepare one organized request for the materials relevant to your work.</p>
+          <div class="hero-actions">
+            <a class="button" href="./catalog.html">Explore the catalog</a>
+            <a class="text-link light" href="./coa.html">Search documentation</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Kynestra catalog principles">
+          <p class="panel-kicker">Built for verification</p>
+          <h2>See the record before the request.</h2>
+          <ul class="check-list">
+            <li>Product-level source links</li>
+            <li>Clear lot-match status</li>
+            <li>One multi-product request</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Catalog highlights">
+      <div class="wrap trust-grid">
+        <span><strong>20</strong> catalog records</span>
+        <span><strong>Public</strong> documentation access</span>
+        <span><strong>Clear</strong> review status</span>
+        <span><strong>RUO</strong> research use only</span>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="section-heading split-heading">
+        <div><p class="eyebrow">Featured materials</p><h2>Start with the catalog</h2></div>
+        <a class="text-link" href="./catalog.html">View all research materials</a>
+      </div>
+      <div id="featured-products" class="grid compact-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section shaded">
       <div class="wrap">
-        <p class="eyebrow">Documentation-first research materials</p>
-        <h1>Precision begins<br>with <em>clarity.</em></h1>
-        <p class="lead">Browse the Kynestra research catalog, review supplied documentation sources, and request current availability.</p>
-        <a class="button" href="#catalog">Explore the catalog</a>
+        <div class="section-heading centered-heading">
+          <p class="eyebrow">Documentation workflow</p>
+          <h2>Three checks, clearly separated</h2>
+          <p class="muted large-muted">A source report, an inventory lot match, and availability are different facts. Kynestra shows them separately.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-card"><span>01</span><h3>Review the record</h3><p>Open the supplied COA source or laboratory verification portal from the product record.</p></article>
+          <article class="process-card"><span>02</span><h3>Check lot status</h3><p>Confirm whether the displayed report has been matched to the inventory lot currently offered.</p></article>
+          <article class="process-card"><span>03</span><h3>Prepare a request</h3><p>Add one or more materials and quantities to a research request for availability review.</p></article>
+        </div>
       </div>
     </section>
-    <section id="catalog" class="wrap section">
-      <div class="heading">
-        <div><p class="eyebrow">Our collection</p><h2>Research catalog</h2></div>
-        <p class="muted">Research use only. Not for human or veterinary use.</p>
-      </div>
-      <p id="catalog-status" class="catalog-status" aria-live="polite">Loading catalog…</p>
-      <div id="products" class="grid" aria-live="polite"></div>
-    </section>
-    <section id="verification" class="section shaded">
-      <div class="wrap narrow">
-        <p class="eyebrow">Product documentation</p>
-        <h2>COA source lookup</h2>
-        <p>Catalog links open supplied reports or testing portals. A displayed source is not a representation that a specific inventory lot has been matched unless the product card expressly says “Inventory lot matched.”</p>
-        <p>For verification portals, use the lookup code shown on the product card. Confirm the report’s product, lot or batch ID, laboratory details, and testing date before relying on the documentation.</p>
+
+    <section class="wrap section category-section">
+      <div class="section-heading"><p class="eyebrow">Browse by collection</p><h2>Find the right record faster</h2></div>
+      <div class="category-grid">
+        <a href="./catalog.html?category=metabolic"><span>Metabolic research</span><small>GLP/GIP and related records</small></a>
+        <a href="./catalog.html?category=blends"><span>Research blends</span><small>Multi-component labeled materials</small></a>
+        <a href="./catalog.html?category=cellular"><span>Cellular research</span><small>Mitochondrial and cofactor records</small></a>
+        <a href="./catalog.html?category=bioregulators"><span>Bioregulators</span><small>Short-chain research materials</small></a>
       </div>
     </section>
-    <section id="contact" class="wrap section narrow">
-      <p class="eyebrow">Research inquiries</p>
-      <h2>Request information</h2>
-      <p>Ask about documentation, pricing, or current availability. This website does not collect payment.</p>
-      <form id="inquiry" data-endpoint="">
-        <label for="person">Name</label>
-        <input id="person" name="name" required maxlength="120" autocomplete="name">
-        <label for="reply">Email</label>
-        <input id="reply" name="email" type="email" required maxlength="150" autocomplete="email">
-        <label for="interest">Product</label>
-        <select id="interest" name="product"><option value="">General inquiry</option></select>
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required maxlength="1500" rows="5"></textarea>
-        <button class="button" type="submit">Send inquiry</button>
-        <p id="form-status" class="form-status" aria-live="polite"></p>
-        <p class="muted">Until online form delivery is configured, submitting opens a prepared email draft in your mail application.</p>
-      </form>
-      <p>Direct email: <a href="mailto:kynestrabio@gmail.com">kynestrabio@gmail.com</a></p>
+
+    <section class="section deep-section">
+      <div class="wrap cta-row">
+        <div><p class="eyebrow">Research request</p><h2>Build one organized material list.</h2><p>Add products as you browse. Payment is not collected on this website.</p></div>
+        <a class="button" href="./request.html">View research request</a>
+      </div>
     </section>
   </main>
-  <footer><div class="wrap footer"><span>© <span id="year"></span> Kynestra Biosciences</span><span>Research use only · Not for human or veterinary use</span></div></footer>
+  <div data-site-footer></div>
 </body>
 </html>
