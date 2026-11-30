@@ -53,6 +53,8 @@ The same check runs automatically in GitHub Actions when catalog registry or lab
 
 Every new product label must be committed with its registry entry. COA links and verification codes remain in the catalog rather than being printed as QR codes on labels.
 
+The standard NIIMBOT label is physically sized at 40 × 20 mm for the current 3 mL vial format. Generated SVG files declare `width="40mm"` and `height="20mm"`; the 1200 × 600 viewBox supplies the same 2:1 design grid at high resolution.
+
 ## Cloudflare Pages
 
 Framework preset: None. Build command: blank. Output directory: `/`.

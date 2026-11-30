@@ -168,24 +168,26 @@ function buildVial(product) {
   photo.decoding = 'async';
   view.append(photo);
 
+  const face = el('div', 'vial-face');
+  face.setAttribute('aria-hidden', 'true');
   if (usesCatalogCode(product)) {
-    const face = el('div', 'vial-face code-face');
-    face.setAttribute('aria-hidden', 'true');
-    face.append(
+    const artwork = el('div', 'label-art code-face');
+    artwork.append(
       el('span', 'face-brand', 'Kynestra Biosciences'),
       el('strong', 'face-code', product.id),
       el('span', 'face-use', 'For Research Use Only.'),
       el('span', 'face-use', 'Not for human or veterinary use.')
     );
-    view.append(face);
+    face.append(artwork);
   } else {
-    const artwork = el('img', 'vial-face');
+    const artwork = el('img', 'label-art');
     artwork.src = product.labelSvg;
     artwork.alt = '';
     artwork.loading = 'lazy';
     artwork.decoding = 'async';
-    view.append(artwork);
+    face.append(artwork);
   }
+  view.append(face);
   label.append(view);
   return label;
 }

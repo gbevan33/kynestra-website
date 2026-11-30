@@ -1,11 +1,13 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-26",
+  "updated": "2026-11-29",
   "conventions": {
     "labelSizeMm": [
       40,
       20
     ],
+    "vialFormatMl": 3,
+    "websiteMockupAssumption": "40 x 20 mm wrap label on a typical 3 mL vial with an approximately 16 mm outside diameter; confirm the exact vial diameter before production printing.",
     "brand": "Kynestra Biosciences",
     "use": "For Research Use Only. Not for human or veterinary use.",
     "sourceOfTruth": "GitHub for web assets; ChatGPT Library for preserved original PNG/PDF files; source COAs linked below",
