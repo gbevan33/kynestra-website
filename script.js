@@ -1,20 +1,21 @@
 'use strict';
 
-const grid = document.getElementById('products');
-const select = document.getElementById('interest');
-const form = document.getElementById('inquiry');
-const formStatus = document.getElementById('form-status');
-const catalogStatus = document.getElementById('catalog-status');
-const money = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 2
-});
+const REGISTRY_URL = './website-assets/registry.json';
+const REQUEST_KEY = 'kynestra-research-request-v1';
+const INQUIRY_EMAIL = 'kynestrabio@gmail.com';
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+let registryPromise;
 
-function element(tag, className, text) {
+function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function link(href, className, text) {
+  const node = el('a', className, text);
+  node.href = href;
   return node;
 }
 
@@ -22,168 +23,517 @@ function usesCatalogCode(product) {
   return /^KYN-(?:3R|2T)-\d+$/.test(product.id);
 }
 
-function catalogName(product) {
+function publicName(product) {
   return usesCatalogCode(product) ? product.id : `${product.name} ${product.strength}`;
 }
 
-function selectProduct(product) {
-  select.value = product.id;
-  const message = document.getElementById('message');
-  if (!message.value.trim()) {
-    message.value = `I would like product information for ${catalogName(product)}.`;
-  }
-  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  window.setTimeout(() => message.focus(), 500);
+function categoryFor(product) {
+  if (/^KYN-(?:3R|2T|EL)-/.test(product.id)) return 'metabolic';
+  if (/^KYN-(?:KLOW|WV)-/.test(product.id)) return 'blends';
+  if (/^KYN-(?:MC|ND)-/.test(product.id)) return 'cellular';
+  if (/^KYN-(?:TM|CT)-/.test(product.id)) return 'bioregulators';
+  return 'peptides';
 }
 
-function renderProduct(product) {
-  const card = element('article', 'item');
-  const name = catalogName(product);
-  const useCode = usesCatalogCode(product);
-  const art = element('div', 'art');
-  const label = element('a', 'label-link');
-  label.href = product.labelSvg;
-  label.target = '_blank';
-  label.rel = 'noopener noreferrer';
-  label.setAttribute('aria-label', `Open full label for ${name}`);
+function categoryLabel(category) {
+  return {
+    metabolic: 'Metabolic research',
+    blends: 'Research blends',
+    cellular: 'Cellular research',
+    bioregulators: 'Bioregulators',
+    peptides: 'Peptide research'
+  }[category] || 'Research materials';
+}
 
-  const packageView = element('div', 'package-view');
-  const photo = element('img', 'package-photo');
-  photo.src = 'website-assets/packaging/silver-vial.webp';
+function documentationStatus(product) {
+  if (product.inventoryLotMatched) return { key: 'matched', label: 'Current inventory lot matched' };
+  if (product.status === 'website_label_saved_commercial_coa_required') {
+    return { key: 'limited', label: 'Limited documentation — review details' };
+  }
+  if (product.coaUrl) return { key: 'source', label: 'Supplied report — lot match pending' };
+  return { key: 'missing', label: 'Documentation not available' };
+}
+
+function availabilityStatus(product) {
+  if (product.available && product.websitePublished) return { key: 'available', label: 'Available' };
+  return { key: 'inquiry', label: 'Availability by review' };
+}
+
+async function getRegistry() {
+  if (!registryPromise) {
+    registryPromise = fetch(REGISTRY_URL, { cache: 'no-cache' }).then(response => {
+      if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
+      return response.json();
+    });
+  }
+  return registryPromise;
+}
+
+function getRequest() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(REQUEST_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed.filter(item => item && item.id && Number(item.quantity) > 0) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRequest(items) {
+  localStorage.setItem(REQUEST_KEY, JSON.stringify(items));
+  updateRequestCounts();
+  window.dispatchEvent(new CustomEvent('kynestra:request-updated'));
+}
+
+function addToRequest(productId, quantity = 1) {
+  const items = getRequest();
+  const existing = items.find(item => item.id === productId);
+  if (existing) existing.quantity = Math.min(100, Number(existing.quantity) + Number(quantity));
+  else items.push({ id: productId, quantity: Math.max(1, Math.min(100, Number(quantity) || 1)) });
+  saveRequest(items);
+}
+
+function requestCount() {
+  return getRequest().reduce((sum, item) => sum + Number(item.quantity), 0);
+}
+
+function updateRequestCounts() {
+  const count = requestCount();
+  document.querySelectorAll('[data-request-count]').forEach(node => {
+    node.textContent = String(count);
+    node.hidden = count === 0;
+  });
+}
+
+function injectShell() {
+  const page = document.body.dataset.page || '';
+  const header = document.querySelector('[data-site-header]');
+  if (header) {
+    header.innerHTML = `
+      <header class="site-header">
+        <div class="wrap nav">
+          <a class="brand" href="./index.html" aria-label="Kynestra Biosciences home">
+            <span class="monogram">K</span><span>KYNESTRA<small>BIOSCIENCES</small></span>
+          </a>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+          <nav id="main-nav" aria-label="Main">
+            <a href="./catalog.html" ${page === 'catalog' ? 'aria-current="page"' : ''}>Catalog</a>
+            <a href="./coa.html" ${page === 'coa' ? 'aria-current="page"' : ''}>Documentation</a>
+            <a href="./quality.html" ${page === 'quality' ? 'aria-current="page"' : ''}>Quality</a>
+            <a href="./faq.html" ${page === 'faq' ? 'aria-current="page"' : ''}>FAQ</a>
+            <a href="./contact.html" ${page === 'contact' ? 'aria-current="page"' : ''}>Contact</a>
+          </nav>
+          <a class="request-link" href="./request.html" ${page === 'request' ? 'aria-current="page"' : ''}>Request <span data-request-count hidden>0</span></a>
+        </div>
+      </header>`;
+    const menu = header.querySelector('.menu-button');
+    const nav = header.querySelector('#main-nav');
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!open));
+      nav.classList.toggle('open', !open);
+    });
+  }
+
+  const footer = document.querySelector('[data-site-footer]');
+  if (footer) {
+    footer.innerHTML = `
+      <footer class="site-footer">
+        <div class="wrap footer-grid">
+          <div class="footer-brand"><span class="monogram">K</span><p>Kynestra Biosciences<br><small>Documentation-first research materials</small></p></div>
+          <div><h2>Catalog</h2><a href="./catalog.html">Research catalog</a><a href="./coa.html">COA library</a><a href="./request.html">Research request</a></div>
+          <div><h2>Company</h2><a href="./about.html">About Kynestra</a><a href="./quality.html">Quality & documentation</a><a href="./contact.html">Contact</a></div>
+          <div><h2>Help</h2><a href="./faq.html">FAQ</a><a href="./shipping-payment.html">Shipping & payment</a><a href="./returns.html">Returns & issues</a></div>
+          <div><h2>Legal</h2><a href="./research-use.html">Research-use declaration</a><a href="./terms.html">Terms</a><a href="./privacy.html">Privacy</a></div>
+        </div>
+        <div class="wrap footer-bottom">
+          <span>© <span data-year></span> Kynestra Biosciences</span>
+          <span>For research use only. Not for human or veterinary use.</span>
+        </div>
+      </footer>`;
+  }
+  document.querySelectorAll('[data-year]').forEach(node => { node.textContent = String(new Date().getFullYear()); });
+  updateRequestCounts();
+}
+
+function buildVial(product) {
+  const label = link(`./product.html?id=${encodeURIComponent(product.id)}`, 'label-link', '');
+  label.setAttribute('aria-label', `View details for ${publicName(product)}`);
+  const view = el('div', 'package-view');
+  const photo = el('img', 'package-photo');
+  photo.src = './website-assets/packaging/silver-vial.webp';
   photo.alt = '';
   photo.width = 900;
   photo.height = 600;
   photo.loading = 'lazy';
   photo.decoding = 'async';
-  packageView.append(photo);
+  view.append(photo);
 
-  if (useCode) {
-    const face = element('div', 'vial-face code-face');
+  if (usesCatalogCode(product)) {
+    const face = el('div', 'vial-face code-face');
     face.setAttribute('aria-hidden', 'true');
     face.append(
-      element('span', 'face-brand', 'Kynestra Biosciences'),
-      element('strong', 'face-code', product.id),
-      element('span', 'face-use', 'For Research Use Only.'),
-      element('span', 'face-use', 'Not for human or veterinary use.')
+      el('span', 'face-brand', 'Kynestra Biosciences'),
+      el('strong', 'face-code', product.id),
+      el('span', 'face-use', 'For Research Use Only.'),
+      el('span', 'face-use', 'Not for human or veterinary use.')
     );
-    packageView.append(face);
+    view.append(face);
   } else {
-    const artwork = element('img', 'vial-face');
+    const artwork = el('img', 'vial-face');
     artwork.src = product.labelSvg;
     artwork.alt = '';
     artwork.loading = 'lazy';
     artwork.decoding = 'async';
-    packageView.append(artwork);
+    view.append(artwork);
   }
-  label.append(packageView, element('span', 'art-caption', 'Vial mockup · View full label'));
-  art.append(label);
+  label.append(view);
+  return label;
+}
 
-  const details = element('div', 'details');
-  const header = element('div', 'product-header');
-  const heading = element('h3', '', name);
-  const price = element('p', 'price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Pricing by inquiry');
-  header.append(heading, price);
-
-  const code = element('p', 'product-code', product.id);
-  const description = element('p', 'description', product.catalogDescription);
-  const status = element(
-    'span',
-    `status ${product.inventoryLotMatched ? 'matched' : 'pending'}`,
-    product.inventoryLotMatched ? 'Inventory lot matched' : 'Documentation review pending'
-  );
-
-  const documentation = element('div', 'documentation');
-  const coaLink = document.createElement('a');
-  coaLink.href = product.coaUrl;
-  coaLink.target = '_blank';
-  coaLink.rel = 'noopener noreferrer';
-  coaLink.textContent = product.coaLinkType.includes('portal') ? 'Open verification portal' : 'View supplied COA source';
-  documentation.append(coaLink);
-  if (product.coaLookupCode) documentation.append(element('span', 'lookup-code', `Lookup code: ${product.coaLookupCode}`));
-
-  const actions = element('div', 'card-actions');
-  const inquire = element('button', 'button secondary', 'Request information');
-  inquire.type = 'button';
-  inquire.addEventListener('click', () => selectProduct(product));
-  actions.append(inquire);
-
-  details.append(header);
-  if (!useCode) details.append(code, description);
-  details.append(status, documentation, actions);
+function productCard(product, options = {}) {
+  const card = el('article', 'item');
+  const art = el('div', 'art');
+  art.append(buildVial(product));
+  const details = el('div', 'details');
+  const meta = el('p', 'card-meta', categoryLabel(categoryFor(product)));
+  const header = el('div', 'product-header');
+  const title = el('h3');
+  title.append(link(`./product.html?id=${encodeURIComponent(product.id)}`, '', publicName(product)));
+  const price = el('p', 'price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Price by request');
+  header.append(title, price);
+  const code = !usesCatalogCode(product) ? el('p', 'product-code', product.id) : null;
+  const description = options.compact ? null : el('p', 'description', product.catalogDescription);
+  const doc = documentationStatus(product);
+  const statusRow = el('div', 'status-row');
+  statusRow.append(el('span', `status ${doc.key}`, doc.label), el('span', 'availability', availabilityStatus(product).label));
+  const actions = el('div', 'card-actions');
+  const detail = link(`./product.html?id=${encodeURIComponent(product.id)}`, 'button ghost', 'View details');
+  const add = el('button', 'button secondary', 'Add to request');
+  add.type = 'button';
+  add.addEventListener('click', () => {
+    addToRequest(product.id);
+    const original = add.textContent;
+    add.textContent = 'Added';
+    window.setTimeout(() => { add.textContent = original; }, 1200);
+  });
+  actions.append(detail, add);
+  details.append(meta, header);
+  if (code) details.append(code);
+  if (description) details.append(description);
+  details.append(statusRow, actions);
   card.append(art, details);
   return card;
 }
 
-async function loadCatalog() {
+async function renderFeatured() {
+  const target = document.getElementById('featured-products');
+  if (!target) return;
   try {
-    const response = await fetch('./website-assets/registry.json', { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
-    const registry = await response.json();
-    const products = registry.products.filter(product => product.catalogVisible === true);
+    const registry = await getRegistry();
+    const preferred = ['KYN-KLOW-80', 'KYN-MC-40', 'KYN-KP-10', 'KYN-ND-1000'];
+    const products = preferred.map(id => registry.products.find(product => product.id === id)).filter(Boolean);
+    target.replaceChildren(...products.map(product => productCard(product, { compact: true })));
+  } catch {
+    target.append(el('p', 'catalog-error', 'Featured materials could not be loaded.'));
+  }
+}
 
-    grid.textContent = '';
-    select.length = 1;
-    for (const product of products) {
-      grid.append(renderProduct(product));
-      const option = document.createElement('option');
-      option.value = product.id;
-      option.textContent = usesCatalogCode(product) ? catalogName(product) : `${catalogName(product)} (${product.id})`;
-      select.append(option);
-    }
-    catalogStatus.textContent = products.length
-      ? `${products.length} research products listed. Availability and documentation status are shown on each item.`
-      : 'No products are currently listed.';
+async function renderCatalog() {
+  const grid = document.getElementById('products');
+  if (!grid) return;
+  const status = document.getElementById('catalog-status');
+  const search = document.getElementById('catalog-search');
+  const category = document.getElementById('catalog-category');
+  const documentation = document.getElementById('catalog-documentation');
+  const sort = document.getElementById('catalog-sort');
+  try {
+    const registry = await getRegistry();
+    const all = registry.products.filter(product => product.catalogVisible === true);
+    const params = new URLSearchParams(location.search);
+    if (params.get('category')) category.value = params.get('category');
+    if (params.get('q')) search.value = params.get('q');
+
+    const update = () => {
+      const term = search.value.trim().toLowerCase();
+      const cat = category.value;
+      const docFilter = documentation.value;
+      let products = all.filter(product => {
+        const haystack = [product.id, product.name, product.strength, product.catalogDescription, product.coaLot, product.coaLab].filter(Boolean).join(' ').toLowerCase();
+        return (!term || haystack.includes(term))
+          && (!cat || categoryFor(product) === cat)
+          && (!docFilter || documentationStatus(product).key === docFilter);
+      });
+      products.sort((a, b) => {
+        if (sort.value === 'code') return a.id.localeCompare(b.id);
+        if (sort.value === 'strength') return (parseFloat(a.strength) || 0) - (parseFloat(b.strength) || 0);
+        return publicName(a).localeCompare(publicName(b));
+      });
+      grid.replaceChildren(...products.map(product => productCard(product)));
+      status.textContent = `${products.length} of ${all.length} research records shown.`;
+      const next = new URLSearchParams();
+      if (search.value.trim()) next.set('q', search.value.trim());
+      if (category.value) next.set('category', category.value);
+      history.replaceState(null, '', `${location.pathname}${next.size ? `?${next}` : ''}`);
+    };
+    [search, category, documentation, sort].forEach(control => control.addEventListener(control === search ? 'input' : 'change', update));
+    document.getElementById('clear-filters')?.addEventListener('click', () => {
+      search.value = '';
+      category.value = '';
+      documentation.value = '';
+      sort.value = 'name';
+      update();
+      search.focus();
+    });
+    update();
   } catch (error) {
     console.error(error);
-    grid.textContent = '';
-    grid.append(element('p', 'catalog-error', 'The catalog could not be loaded. Please contact Kynestra for current availability.'));
-    catalogStatus.textContent = 'Catalog temporarily unavailable.';
+    status.textContent = 'Catalog temporarily unavailable.';
+    grid.append(el('p', 'catalog-error', 'The catalog could not be loaded. Please contact Kynestra for current information.'));
   }
 }
 
-function buildInquiry() {
-  const selected = select.options[select.selectedIndex];
-  return {
-    name: document.getElementById('person').value.trim(),
-    email: document.getElementById('reply').value.trim(),
-    productId: select.value,
-    product: selected?.textContent || 'General inquiry',
-    message: document.getElementById('message').value.trim()
-  };
+function addDefinition(list, term, value, className = '') {
+  if (!value) return;
+  const wrapper = el('div', className);
+  wrapper.append(el('dt', '', term), el('dd', '', value));
+  list.append(wrapper);
 }
 
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  const inquiry = buildInquiry();
-  const endpoint = form.dataset.endpoint?.trim();
-  const submitButton = form.querySelector('button[type="submit"]');
-  formStatus.textContent = '';
-
-  if (endpoint) {
-    submitButton.disabled = true;
-    formStatus.textContent = 'Sending inquiry…';
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(inquiry)
-      });
-      if (!response.ok) throw new Error(`Submission failed (${response.status})`);
-      form.reset();
-      formStatus.textContent = 'Your inquiry was sent. Kynestra will follow up by email.';
+async function renderProductPage() {
+  const target = document.getElementById('product-detail');
+  if (!target) return;
+  try {
+    const registry = await getRegistry();
+    const id = new URLSearchParams(location.search).get('id');
+    const product = registry.products.find(item => item.id === id && item.catalogVisible);
+    if (!product) {
+      target.append(el('div', 'empty-state', 'That catalog record was not found.'));
       return;
-    } catch (error) {
-      console.error(error);
-      formStatus.textContent = 'Online delivery is unavailable. Opening an email draft instead.';
-    } finally {
-      submitButton.disabled = false;
     }
+    document.title = `${publicName(product)} | Kynestra Biosciences`;
+    const media = el('div', 'product-media');
+    media.append(buildVial(product));
+    const content = el('div', 'product-content');
+    content.append(el('p', 'eyebrow', categoryLabel(categoryFor(product))), el('h1', '', publicName(product)));
+    if (!usesCatalogCode(product)) content.append(el('p', 'product-code prominent-code', product.id));
+    content.append(el('p', 'product-lead', product.catalogDescription));
+
+    const doc = documentationStatus(product);
+    const badges = el('div', 'status-row detail-status');
+    badges.append(el('span', `status ${doc.key}`, doc.label), el('span', 'availability', availabilityStatus(product).label));
+    content.append(badges);
+
+    const facts = el('dl', 'product-facts');
+    addDefinition(facts, 'Catalog code', product.id);
+    addDefinition(facts, 'Labeled strength', product.strength);
+    addDefinition(facts, 'Format', 'Lyophilized research vial');
+    addDefinition(facts, 'Price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Provided after request review');
+    addDefinition(facts, 'Availability', availabilityStatus(product).label);
+    content.append(facts);
+
+    const controls = el('div', 'product-request-controls');
+    const quantityLabel = el('label', '', 'Requested quantity');
+    quantityLabel.htmlFor = 'product-quantity';
+    const quantity = el('input');
+    quantity.id = 'product-quantity';
+    quantity.type = 'number';
+    quantity.min = '1';
+    quantity.max = '100';
+    quantity.value = '1';
+    const add = el('button', 'button', 'Add to research request');
+    add.type = 'button';
+    add.addEventListener('click', () => {
+      addToRequest(product.id, quantity.value);
+      add.textContent = 'Added to request';
+      window.setTimeout(() => { add.textContent = 'Add to research request'; }, 1400);
+    });
+    controls.append(quantityLabel, quantity, add);
+    content.append(controls, el('p', 'fine-print', 'Adding an item does not reserve inventory or create a purchase. Kynestra reviews availability and documentation before providing payment instructions.'));
+    target.append(media, content);
+
+    const documentPanel = document.getElementById('product-documentation');
+    const documentFacts = documentPanel.querySelector('dl');
+    addDefinition(documentFacts, 'Documentation status', doc.label);
+    addDefinition(documentFacts, 'Laboratory/source', product.coaLab);
+    addDefinition(documentFacts, 'Lot or batch on report', product.coaLot || 'Not recorded');
+    addDefinition(documentFacts, 'Report date', product.coaReported || 'Not recorded');
+    addDefinition(documentFacts, 'Lookup/report code', product.coaLookupCode || product.coaSampleId || 'Not recorded');
+    addDefinition(documentFacts, 'Reported result', product.coaResult || 'Review the supplied report');
+    const coa = documentPanel.querySelector('[data-coa-link]');
+    if (product.coaUrl) {
+      coa.href = product.coaUrl;
+      coa.target = '_blank';
+      coa.rel = 'noopener noreferrer';
+    } else coa.hidden = true;
+    const notes = documentPanel.querySelector('[data-document-notes]');
+    notes.textContent = product.notes || 'Documentation is displayed as supplied. Confirm the report details before relying on it.';
+  } catch (error) {
+    console.error(error);
+    target.append(el('p', 'catalog-error', 'This catalog record could not be loaded.'));
   }
+}
 
-  const subject = `Kynestra research inquiry${inquiry.productId ? ` - ${inquiry.productId}` : ''}`;
-  const body = [`Name: ${inquiry.name}`, `Reply email: ${inquiry.email}`, `Product: ${inquiry.product}`, '', inquiry.message].join('\n');
-  window.location.href = `mailto:kynestrabio@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
+async function renderCoaLibrary() {
+  const tableBody = document.querySelector('#coa-table tbody');
+  if (!tableBody) return;
+  const search = document.getElementById('coa-search');
+  const lab = document.getElementById('coa-lab');
+  const state = document.getElementById('coa-state');
+  const count = document.getElementById('coa-count');
+  try {
+    const registry = await getRegistry();
+    const all = registry.products.filter(product => product.catalogVisible && product.coaUrl);
+    [...new Set(all.map(product => product.coaLab).filter(Boolean))].sort().forEach(name => {
+      const option = el('option', '', name);
+      option.value = name;
+      lab.append(option);
+    });
+    const update = () => {
+      const term = search.value.trim().toLowerCase();
+      const products = all.filter(product => {
+        const haystack = [product.id, product.name, product.strength, product.coaLot, product.coaLookupCode, product.coaSampleId, product.coaLab].filter(Boolean).join(' ').toLowerCase();
+        return (!term || haystack.includes(term))
+          && (!lab.value || product.coaLab === lab.value)
+          && (!state.value || documentationStatus(product).key === state.value);
+      });
+      tableBody.replaceChildren(...products.map(product => {
+        const row = document.createElement('tr');
+        const productCell = document.createElement('td');
+        productCell.append(link(`./product.html?id=${encodeURIComponent(product.id)}`, '', publicName(product)), el('small', '', product.id));
+        const status = documentationStatus(product);
+        const action = document.createElement('td');
+        const coa = link(product.coaUrl, 'table-link', 'Open report');
+        coa.target = '_blank';
+        coa.rel = 'noopener noreferrer';
+        action.append(coa);
+        [productCell, el('td', '', product.coaLot || 'Not recorded'), el('td', '', product.coaLab || 'Source supplied'), el('td', '', product.coaReported || 'Not recorded'), el('td', '', status.label), action].forEach(cell => row.append(cell));
+        return row;
+      }));
+      count.textContent = `${products.length} documentation records shown.`;
+    };
+    [search, lab, state].forEach(control => control.addEventListener(control === search ? 'input' : 'change', update));
+    update();
+  } catch (error) {
+    console.error(error);
+    count.textContent = 'Documentation library temporarily unavailable.';
+  }
+}
 
-document.getElementById('year').textContent = new Date().getFullYear();
-loadCatalog();
+async function renderRequest() {
+  const target = document.getElementById('request-items');
+  if (!target) return;
+  const empty = document.getElementById('request-empty');
+  const submit = document.querySelector('#research-request button[type="submit"]');
+  const render = async () => {
+    const registry = await getRegistry();
+    const items = getRequest();
+    target.textContent = '';
+    const rows = items.map(item => ({ ...item, product: registry.products.find(product => product.id === item.id) })).filter(item => item.product);
+    empty.hidden = rows.length > 0;
+    submit.disabled = rows.length === 0;
+    rows.forEach(item => {
+      const row = el('article', 'request-item');
+      const info = el('div');
+      info.append(el('h3', '', publicName(item.product)), el('p', 'product-code', item.product.id));
+      const quantityLabel = el('label', '', 'Quantity');
+      const quantity = el('input');
+      quantity.type = 'number';
+      quantity.min = '1';
+      quantity.max = '100';
+      quantity.value = String(item.quantity);
+      quantity.setAttribute('aria-label', `Quantity for ${publicName(item.product)}`);
+      quantity.addEventListener('change', () => {
+        const next = getRequest();
+        const found = next.find(entry => entry.id === item.id);
+        if (found) found.quantity = Math.max(1, Math.min(100, Number(quantity.value) || 1));
+        saveRequest(next);
+      });
+      const remove = el('button', 'text-button', 'Remove');
+      remove.type = 'button';
+      remove.addEventListener('click', () => saveRequest(getRequest().filter(entry => entry.id !== item.id)));
+      const controls = el('div', 'request-item-controls');
+      controls.append(quantityLabel, quantity, remove);
+      row.append(info, controls);
+      target.append(row);
+    });
+  };
+  window.addEventListener('kynestra:request-updated', render);
+  await render();
+}
+
+function mailFallback(subject, lines) {
+  location.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+async function postInquiry(payload, status, button) {
+  button.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch('./api/inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) throw new Error(`Submission failed (${response.status})`);
+    status.textContent = 'Your request was sent. Kynestra will follow up by email.';
+    return true;
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'Online delivery is not configured. Opening a prepared email instead.';
+    return false;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function setupForms() {
+  document.querySelectorAll('form[data-kynestra-form]').forEach(form => {
+    form.dataset.startedAt = String(Date.now());
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const status = form.querySelector('.form-status');
+      const button = form.querySelector('button[type="submit"]');
+      const payload = {
+        type: form.dataset.kynestraForm,
+        name: String(data.get('name') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        organization: String(data.get('organization') || '').trim(),
+        researchType: String(data.get('researchType') || '').trim(),
+        shippingState: String(data.get('shippingState') || '').trim(),
+        subject: String(data.get('subject') || '').trim(),
+        message: String(data.get('message') || '').trim(),
+        company_website: String(data.get('company_website') || ''),
+        startedAt: Number(form.dataset.startedAt),
+        declaration: data.get('declaration') === 'on',
+        items: form.dataset.kynestraForm === 'research-request' ? getRequest() : []
+      };
+      const sent = await postInquiry(payload, status, button);
+      if (sent) {
+        if (payload.type === 'research-request') saveRequest([]);
+        form.reset();
+        form.dataset.startedAt = String(Date.now());
+        return;
+      }
+      const lines = [
+        `Name: ${payload.name}`,
+        `Email: ${payload.email}`,
+        payload.organization ? `Organization: ${payload.organization}` : '',
+        payload.researchType ? `Research classification: ${payload.researchType}` : '',
+        payload.shippingState ? `Shipping state: ${payload.shippingState}` : '',
+        payload.items.length ? `Requested items: ${payload.items.map(item => `${item.id} x ${item.quantity}`).join(', ')}` : '',
+        '',
+        payload.message
+      ].filter(line => line !== '');
+      mailFallback(payload.type === 'research-request' ? 'Kynestra research request' : `Kynestra inquiry: ${payload.subject || 'General'}`, lines);
+    });
+  });
+}
+
+injectShell();
+renderFeatured();
+renderCatalog();
+renderProductPage();
+renderCoaLibrary();
+renderRequest();
+setupForms();
