@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Search Kynestra Biosciences supplied COA and laboratory documentation records.">
+  <meta name="theme-color" content="#101a29"><title>COA Library | Kynestra Biosciences</title>
+  <link rel="stylesheet" href="./styles.css"><script defer src="./script.js"></script>
+</head><body data-page="coa">
+  <a class="skip" href="#main">Skip to content</a><div data-site-header></div>
+  <main id="main">
+    <section class="page-hero"><div class="wrap"><p class="eyebrow">Documentation</p><h1>COA source library</h1><p>Search supplied reports by product, catalog code, lot, lookup code, or laboratory. Always compare the report lot with the vial label before relying on a document.</p></div></section>
+    <section class="wrap section">
+      <div class="filter-row">
+        <div class="field"><label for="coa-search">Search records</label><input id="coa-search" type="search" placeholder="Product, code, lot or report code"></div>
+        <div class="field"><label for="coa-lab">Laboratory/source</label><select id="coa-lab"><option value="">All sources</option></select></div>
+        <div class="field"><label for="coa-state">Status</label><select id="coa-state"><option value="">All statuses</option><option value="matched">Inventory lot matched</option><option value="source">Supplied report</option><option value="limited">Limited documentation</option></select></div>
+      </div>
+      <p id="coa-count" class="catalog-status" aria-live="polite">Loading documentation…</p>
+      <div class="table-wrap"><table id="coa-table"><thead><tr><th>Product</th><th>Report lot</th><th>Laboratory/source</th><th>Report date</th><th>Status</th><th>Report</th></tr></thead><tbody></tbody></table></div>
+      <div class="document-note"><strong>Important:</strong> A COA describes only the sample and tests identified on that report. It does not establish sterility, suitability, safety, or a current-inventory match unless those matters are expressly documented.</div>
+    </section>
+  </main><div data-site-footer></div>
+</body></html>
+
