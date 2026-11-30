@@ -61,12 +61,12 @@
   align-self: stretch;
   color: white;
   background: #080808;
-  font-size: 2.3cqw;
+  font-size: 2.7cqw;
   font-weight: 700;
 }
 
-.face-code { font-size: 5.15cqw; }
-.face-use { font-size: 1.35cqw; font-weight: 700; }
+.face-code { font-size: 6cqw; }
+.face-use { font-size: 1.6cqw; font-weight: 700; }
 
 .art-caption {
   display: block;
