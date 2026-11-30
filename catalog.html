@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Search and filter the Kynestra Biosciences research catalog.">
+  <meta name="theme-color" content="#101a29"><title>Research Catalog | Kynestra Biosciences</title>
+  <link rel="stylesheet" href="./styles.css"><script defer src="./script.js"></script>
+</head><body data-page="catalog">
+  <a class="skip" href="#main">Skip to content</a><div data-site-header></div>
+  <main id="main">
+    <section class="page-hero"><div class="wrap"><p class="eyebrow">Research materials</p><h1>Catalog</h1><p>Search by catalog code, material, strength, laboratory, or report lot. Availability and documentation status are shown separately.</p></div></section>
+    <section class="wrap section catalog-layout">
+      <div class="catalog-toolbar" aria-label="Catalog filters">
+        <div class="field"><label for="catalog-search">Search catalog</label><input id="catalog-search" type="search" placeholder="Product, code, lot or laboratory"></div>
+        <div class="field"><label for="catalog-category">Collection</label><select id="catalog-category"><option value="">All collections</option><option value="metabolic">Metabolic research</option><option value="blends">Research blends</option><option value="cellular">Cellular research</option><option value="bioregulators">Bioregulators</option><option value="peptides">Peptide research</option></select></div>
+        <div class="field"><label for="catalog-documentation">Documentation</label><select id="catalog-documentation"><option value="">All statuses</option><option value="matched">Inventory lot matched</option><option value="source">Supplied report</option><option value="limited">Limited documentation</option><option value="missing">Not available</option></select></div>
+        <div class="field"><label for="catalog-sort">Sort</label><select id="catalog-sort"><option value="name">Name</option><option value="code">Catalog code</option><option value="strength">Strength</option></select></div>
+        <button id="clear-filters" class="toolbar-button" type="button">Clear</button>
+      </div>
+      <p id="catalog-status" class="catalog-status" aria-live="polite">Loading catalog…</p>
+      <div id="products" class="grid" aria-live="polite"></div>
+    </section>
+  </main><div data-site-footer></div>
+</body></html>
+
