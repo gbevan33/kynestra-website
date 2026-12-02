@@ -171,6 +171,45 @@ details>div{padding:0 18px 17px;color:#536772}
 .footer-bottom{border-top:1px solid #ffffff1e;display:flex;justify-content:space-between;gap:20px;padding:21px 0;font-size:.78rem;color:#aebfc9}
 .catalog-error{grid-column:1/-1;background:#fff1d5;padding:20px;border-radius:6px}
 
+.payment-hero{background:linear-gradient(120deg,#0b1625,#20394b);color:white;padding:62px 0}
+.payment-hero-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+.payment-hero h1{font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacing:-.045em;margin:6px 0 12px}
+.payment-hero p:last-child{color:#d5e0e7;margin:0;max-width:670px}
+.payment-badge{display:flex;align-items:center;gap:11px;border:1px solid #9eb7c6;background:#ffffff0c;border-radius:8px;padding:15px 18px;white-space:nowrap}
+.payment-badge span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#c9dce6;color:#173247;font-weight:900}
+.payment-page{max-width:1050px}
+.payment-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(310px,.8fr);gap:24px;align-items:start}
+.payment-confirm-card,.payment-safety-card,.zelle-payment-panel{border:1px solid var(--line);border-radius:10px;background:white;box-shadow:0 14px 40px #1732460d}
+.payment-confirm-card,.payment-safety-card{padding:28px}
+.payment-step{text-transform:uppercase;letter-spacing:.14em;color:#54758a;font-size:.72rem;font-weight:850;margin:0 0 5px}
+.payment-confirm-card h2,.payment-safety-card h2,.zelle-payment-panel h2{font-size:1.65rem;line-height:1.15;margin:0 0 12px}
+.payment-reference-field{margin:22px 0 15px}.payment-reference-field input{text-transform:uppercase;font-weight:750;letter-spacing:.04em}
+.payment-acknowledgement{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start;border:1px solid #cbd7de;border-radius:7px;background:#f5f8fa;padding:14px;font-size:.9rem!important;font-weight:600!important;line-height:1.5}
+.payment-acknowledgement input{width:auto;margin-top:5px}
+.payment-reveal{width:100%;margin-top:17px}
+.payment-checks{padding:0;margin:18px 0;list-style:none;display:grid;gap:12px}
+.payment-checks li{position:relative;padding-left:28px;color:#4b5f6c}.payment-checks li::before{content:"✓";position:absolute;left:0;top:0;color:#2d6b4a;font-weight:900}
+.payment-warning{border-left:4px solid #b4812f;background:#fff6e5;padding:14px 15px;color:#654d26;font-size:.9rem}
+.zelle-payment-panel{margin-top:30px;padding:30px}
+.zelle-heading-row{display:flex;align-items:start;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:26px}
+.zelle-heading-row p:last-child{margin:0;color:#5e707b}
+.payment-method-label{border:1px solid #7661a8;background:#f1edfb;color:#4e397d;border-radius:999px;padding:7px 11px;font-size:.75rem;font-weight:800;white-space:nowrap}
+.zelle-grid{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.25fr);gap:36px;align-items:start}
+.zelle-qr-wrap{border:1px solid #d0d9df;background:#fafbfc;border-radius:10px;padding:19px;text-align:center}
+.zelle-qr-wrap img{display:block;width:100%;height:auto}.zelle-qr-wrap p{font-size:.78rem;color:#687b87;margin:12px 0 0}
+.zelle-details dl{margin:0 0 22px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.zelle-details dl div{display:grid;grid-template-columns:1fr 1.2fr;gap:15px;padding:13px 15px;border-bottom:1px solid var(--line)}.zelle-details dl div:last-child{border-bottom:0}
+.zelle-details dt{color:#647782;font-size:.78rem;font-weight:750}.zelle-details dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.business-name-note{background:#eef3f6;border-radius:7px;padding:16px;margin-bottom:20px}.business-name-note p{font-size:.87rem;color:#526672;margin:6px 0 0}
+.payment-steps{padding-left:22px;margin:0 0 22px}.payment-steps li{margin-bottom:9px;color:#465b68}
+.payment-support{margin-top:27px;border-top:1px solid var(--line);padding-top:22px}.payment-support p{margin:4px 0 0;color:#596c78}.payment-support a{color:#2d617f;font-weight:750}
+
+@media print{
+  .site-header,.site-footer,.payment-hero,.payment-layout,.payment-support,.zelle-heading-row .payment-method-label,.zelle-details .button{display:none!important}
+  .section{padding:0}.wrap{width:100%}.zelle-payment-panel{display:block!important;box-shadow:none;border:0;margin:0;padding:0}
+  .zelle-grid{grid-template-columns:42% 58%;gap:24px}.zelle-qr-wrap{break-inside:avoid}
+}
+
 @media(max-width:1050px){
   .compact-grid{grid-template-columns:repeat(2,1fr)}
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -193,6 +232,8 @@ details>div{padding:0 18px 17px;color:#536772}
   .process-grid{grid-template-columns:1fr}
   .catalog-toolbar{top:68px}
   .cta-row{align-items:flex-start;flex-direction:column}
+  .payment-hero-inner{align-items:flex-start;flex-direction:column}.payment-badge{white-space:normal}
+  .payment-layout,.zelle-grid{grid-template-columns:1fr}
 }
 @media(max-width:620px){
   .wrap{width:min(100% - 28px,var(--max))}

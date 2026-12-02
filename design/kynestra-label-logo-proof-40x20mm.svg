@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="20mm" viewBox="0 0 1200 600" data-label-size="40x20mm" role="img" aria-labelledby="title desc">
+  <title id="title">Kynestra 40 by 20 millimeter vial-label logo proof</title>
+  <desc id="desc">Production-size NIIMBOT label proof using the molecular lattice symbol.</desc>
+  <defs><linearGradient id="silver" x1="0" x2="1"><stop stop-color="#B8BBC0"/><stop offset=".5" stop-color="#F4F4F4"/><stop offset="1" stop-color="#B9BCC1"/></linearGradient></defs>
+  <rect x="2" y="2" width="1196" height="596" rx="25" fill="url(#silver)" stroke="#B0B2B7" stroke-width="3"/>
+  <path d="M28 2H1172Q1198 2 1198 28V125H2V28Q2 2 28 2" fill="#080808"/>
+  <g transform="translate(34 15) scale(.205)">
+    <g fill="none" stroke="#7FA8B8" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><path d="M256 62 424 159 424 353 256 450 88 353 88 159Z"/><path d="M256 62V256M424 159 256 256M424 353 256 256M256 450V256M88 353 256 256M88 159 256 256"/></g>
+    <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20"><circle cx="256" cy="62" r="38"/><circle cx="424" cy="159" r="38"/><circle cx="424" cy="353" r="38"/><circle cx="256" cy="450" r="38"/><circle cx="88" cy="353" r="38"/><circle cx="88" cy="159" r="38"/></g>
+    <circle cx="256" cy="256" r="68" fill="#C5D2DA" stroke="#FFFFFF" stroke-width="18"/><circle cx="256" cy="256" r="39" fill="#7FA8B8"/>
+  </g>
+  <text x="650" y="88" font-family="Arial,Helvetica,sans-serif" font-size="66" font-weight="700" fill="#FFFFFF" text-anchor="middle">Kynestra Biosciences</text>
+  <text x="600" y="280" font-family="Arial,Helvetica,sans-serif" font-size="138" font-weight="700" fill="#080808" text-anchor="middle">RETATRUTIDE</text>
+  <text x="600" y="409" font-family="Arial,Helvetica,sans-serif" font-size="126" font-weight="700" fill="#080808" text-anchor="middle">20 mg</text>
+  <text x="600" y="486" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="700" fill="#080808" text-anchor="middle">KYN-3R-20</text>
+  <path d="M48 510H1152" stroke="#080808" stroke-width="8"/>
+  <text x="600" y="555" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" fill="#080808" text-anchor="middle">For Research Use Only.</text>
+  <text x="600" y="590" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" fill="#080808" text-anchor="middle">Not for human or veterinary use.</text>
+</svg>

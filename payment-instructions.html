@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Order-specific Kynestra Biosciences business payment instructions.">
+  <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101a29">
+  <title>Payment Instructions | Kynestra Biosciences</title><link rel="stylesheet" href="./styles.css"><script defer src="./script.js"></script>
+</head>
+<body data-page="payment"><a class="skip" href="#main">Skip to content</a><div data-site-header></div>
+<main id="main">
+  <section class="payment-hero"><div class="wrap payment-hero-inner">
+    <div><p class="eyebrow">Approved orders only</p><h1>Payment instructions</h1><p>Use this page only after receiving an approved Kynestra order summary or invoice.</p></div>
+    <div class="payment-badge" aria-label="Order confirmation required"><span aria-hidden="true">✓</span><strong>Order confirmation required</strong></div>
+  </div></section>
+  <section class="wrap section payment-page">
+    <div class="payment-layout">
+      <section class="payment-confirm-card" aria-labelledby="confirm-heading">
+        <p class="payment-step">Step 1</p><h2 id="confirm-heading">Confirm your order reference</h2>
+        <p>Enter the exact order or invoice reference from your Kynestra confirmation email. This acknowledgement does not independently authenticate or approve an order.</p>
+        <div class="field payment-reference-field"><label for="payment-reference">Order or invoice reference</label><input id="payment-reference" name="payment-reference" type="text" autocomplete="off" maxlength="40" placeholder="Example: KYN-1042"></div>
+        <label class="payment-acknowledgement" for="payment-acknowledgement"><input id="payment-acknowledgement" type="checkbox"><span>I have received an approved order summary or invoice directly from Kynestra Biosciences, and the total matches that communication.</span></label>
+        <button id="reveal-payment" class="button secondary payment-reveal" type="button" disabled>View Zelle instructions</button>
+        <p class="fine-print">Do not use this page to initiate an unsolicited payment or to reserve inventory.</p>
+      </section>
+      <aside class="payment-safety-card" aria-labelledby="safety-heading">
+        <p class="payment-step">Before paying</p><h2 id="safety-heading">Verify every detail</h2>
+        <ul class="payment-checks"><li>The recipient must display as <strong>PEAKS</strong>.</li><li>The payment amount must match the approved order or invoice.</li><li>Include the order reference in the payment note.</li><li>Stop and contact Kynestra if any information differs.</li></ul>
+        <div class="payment-warning"><strong>Zelle payments may not be reversible.</strong> Never send a test payment or use instructions copied from an old order.</div>
+      </aside>
+    </div>
+    <section id="zelle-payment-panel" class="zelle-payment-panel" hidden aria-labelledby="zelle-heading" aria-live="polite">
+      <div class="zelle-heading-row"><div><p class="payment-step">Step 2</p><h2 id="zelle-heading">Pay with Zelle</h2><p>Scan the business QR code with the Zelle feature in your participating bank app.</p></div><span class="payment-method-label">Business payment</span></div>
+      <div class="zelle-grid">
+        <div class="zelle-qr-wrap"><img src="./website-assets/payments/zelle-business-qr.png" width="580" height="580" alt="Zelle QR code for the Kynestra Commerce Bank business payment profile"><p>Scan only after confirming the recipient name below.</p></div>
+        <div class="zelle-details">
+          <dl><div><dt>Recipient displayed in Zelle</dt><dd>PEAKS</dd></div><div><dt>Business name</dt><dd>Kynestra Biosciences</dd></div><div><dt>Payment note</dt><dd id="confirmed-payment-reference">Your approved order reference</dd></div></dl>
+          <div class="business-name-note"><strong>Why does Zelle display PEAKS?</strong><p>Kynestra Biosciences operates as a registered business name of Peaks and Streaks Exterior Cleaning LLC. The Commerce Bank business Zelle profile may therefore display PEAKS.</p></div>
+          <ol class="payment-steps"><li>Scan the QR code in your participating bank’s Zelle feature.</li><li>Confirm the recipient displays <strong>PEAKS</strong>.</li><li>Enter the exact approved total.</li><li>Add <strong id="confirmed-payment-reference-copy">your approved order reference</strong> in the payment note.</li><li>Keep the confirmation from your bank for your records.</li></ol>
+          <button class="button ghost" type="button" id="print-payment">Print instructions</button>
+        </div>
+      </div>
+    </section>
+    <div class="payment-support"><strong>Something does not match?</strong><p>Do not send payment. Contact <a href="mailto:kynestrabio@gmail.com">kynestrabio@gmail.com</a> using the same email address associated with your order request.</p></div>
+  </section>
+</main><div data-site-footer></div></body></html>

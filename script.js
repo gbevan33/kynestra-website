@@ -532,6 +532,33 @@ function setupForms() {
   });
 }
 
+function initPaymentInstructions() {
+  const reference = document.getElementById('payment-reference');
+  const acknowledgement = document.getElementById('payment-acknowledgement');
+  const reveal = document.getElementById('reveal-payment');
+  const panel = document.getElementById('zelle-payment-panel');
+  if (!reference || !acknowledgement || !reveal || !panel) return;
+
+  const displayReference = document.getElementById('confirmed-payment-reference');
+  const displayReferenceCopy = document.getElementById('confirmed-payment-reference-copy');
+  const printButton = document.getElementById('print-payment');
+  const normalizedReference = () => reference.value.trim().replace(/\s+/g, ' ');
+  const refresh = () => { reveal.disabled = !(acknowledgement.checked && normalizedReference().length >= 4); };
+
+  reference.addEventListener('input', refresh);
+  acknowledgement.addEventListener('change', refresh);
+  reveal.addEventListener('click', () => {
+    const value = normalizedReference();
+    if (!acknowledgement.checked || value.length < 4) return;
+    displayReference.textContent = value;
+    displayReferenceCopy.textContent = value;
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  printButton?.addEventListener('click', () => window.print());
+  refresh();
+}
+
 injectShell();
 renderFeatured();
 renderCatalog();
@@ -539,3 +566,4 @@ renderProductPage();
 renderCoaLibrary();
 renderRequest();
 setupForms();
+initPaymentInstructions();
