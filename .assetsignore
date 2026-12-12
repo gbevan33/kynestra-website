@@ -1,0 +1,9 @@
+.assetsignore
+.github/
+AGENTS.md
+README.md
+design/
+functions/
+scripts/
+worker.js
+wrangler.jsonc
