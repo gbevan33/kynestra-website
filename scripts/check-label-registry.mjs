@@ -3,7 +3,7 @@ const manifest=JSON.parse(fs.readFileSync('website-assets/registry.json','utf8')
 if(manifest.schemaVersion!==1||!Array.isArray(manifest.products)) throw Error('Invalid registry schema');
 const ids=new Set();let partial=0;
 for(const p of manifest.products){
- for(const key of ['id','name','strength','labelSvg','coaUrl','coaLinkType','status','catalogDescription','productImage']){
+ for(const key of ['id','name','strength','labelSvg','coaLinkType','status','catalogDescription','productImage']){
   if(typeof p[key]!=='string'||!p[key].trim()) throw Error(`${p.id||'unknown'}: missing ${key}`);
  }
  if(ids.has(p.id)) throw Error('Duplicate ID: '+p.id);ids.add(p.id);
@@ -13,7 +13,9 @@ for(const p of manifest.products){
  if(/<image\b|qrserver|qr-code/i.test(label)) throw Error('QR code found in label: '+p.id);
  for(const value of [p.name,p.strength,p.id]) if(!label.includes(value)) throw Error('Label content mismatch: '+p.id);
  if(!fs.existsSync(p.productImage)) throw Error('Missing product image: '+p.id);
- if(new URL(p.coaUrl).protocol!=='https:') throw Error('Non-HTTPS COA URL: '+p.id);
+ if(p.coaUrl){
+  if(typeof p.coaUrl!=='string'||new URL(p.coaUrl).protocol!=='https:') throw Error('Non-HTTPS COA URL: '+p.id);
+ }else if(p.coaLinkType!=='not_available') throw Error('Missing COA state: '+p.id);
  if(p.inventoryLotMatched!==true&&p.websitePublished===true) throw Error('Unverified lot published: '+p.id);
  if(typeof p.catalogVisible!=='boolean') throw Error('Missing catalog visibility: '+p.id);
  if(p.labelFormatVersion!==2||p.labelIncludesQr!==false) throw Error('Invalid label standard metadata: '+p.id);
