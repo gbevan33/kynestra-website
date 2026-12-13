@@ -448,8 +448,8 @@
       "coaResult": "KPV 13.44 mg; purity 99.451%",
       "inventoryLotMatched": true,
       "websitePublished": false,
-      "notes": "Inventory lot match confirmed by Kynestra owner on December 12, 2026. Approved public documentation copy published. Current on-hand quantity is not present in the latest master inventory, so availability remains under review.",
-      "catalogVisible": true,
+      "notes": "Inventory lot match confirmed by Kynestra owner on December 12, 2026. Approved public documentation copy retained for internal and historical records. Product removed from the public catalog on December 13, 2026 because KPV 10 mg is no longer available.",
+      "catalogVisible": false,
       "catalogDescription": "KPV research material in a 10 mg labeled strength with supplied Janoshik documentation.",
       "productImage": "website-assets/labels/kpv-10.svg",
       "priceUsd": null,
@@ -466,7 +466,8 @@
       "publicCoaPublished": true,
       "publicCoaPublishedOn": "2026-12-12",
       "availabilityReviewDate": "2026-12-13",
-      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
+      "availabilitySource": "Owner availability update received December 13, 2026",
+      "retiredFromCatalogOn": "2026-12-13"
     },
     {
       "id": "KYN-BP-10",
