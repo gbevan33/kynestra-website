@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "conventions": {
     "labelSizeMm": [
       40,
@@ -38,7 +38,7 @@
       "catalogDescription": "Eloralintide research material with supplied Accumark verification documentation.",
       "productImage": "website-assets/labels/eloralintide-10.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -47,7 +47,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-EL-10_Eloralintide_10mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-KLOW-80",
@@ -68,7 +70,7 @@
       "catalogDescription": "Research blend containing GHK-Cu, KPV, TB-4 and BPC-157 with supplied source documentation.",
       "productImage": "website-assets/labels/klow-80.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -77,7 +79,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-KLOW-80_KLOW_80mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-2T-10",
@@ -94,7 +98,7 @@
       "catalogDescription": "Tirzepatide research material in a 10 mg labeled strength.",
       "productImage": "website-assets/labels/tirzepatide-10.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -103,7 +107,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-2T-10_Tirzepatide_10mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-2T-30",
@@ -120,7 +126,7 @@
       "catalogDescription": "Tirzepatide research material in a 30 mg labeled strength.",
       "productImage": "website-assets/labels/tirzepatide-30.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -129,7 +135,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-2T-30_Tirzepatide_30mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-2T-60",
@@ -150,7 +158,7 @@
       "catalogDescription": "Tirzepatide research material in a 60 mg labeled strength.",
       "productImage": "website-assets/labels/tirzepatide-60.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -161,7 +169,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-2T-60_Tirzepatide_60mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-3R-10",
@@ -178,7 +188,7 @@
       "catalogDescription": "Retatrutide research material in a 10 mg labeled strength.",
       "productImage": "website-assets/labels/retatrutide-10.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -187,7 +197,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-3R-10_Retatrutide_10mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-3R-20",
@@ -208,7 +220,7 @@
       "catalogDescription": "Retatrutide research material in a 20 mg labeled strength.",
       "productImage": "website-assets/labels/retatrutide-20.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -217,7 +229,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-3R-20_Retatrutide_20mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-3R-30",
@@ -235,7 +249,7 @@
       "catalogDescription": "Retatrutide research material in a 30 mg labeled strength.",
       "productImage": "website-assets/labels/retatrutide-30.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -244,7 +258,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-3R-30_Retatrutide_30mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-WV-10",
@@ -265,7 +281,7 @@
       "catalogDescription": "Wolverine research blend identified in the supplied documentation as BPC-157 and TB4.",
       "productImage": "website-assets/labels/wolverine-10.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -274,7 +290,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-WV-10_Wolverine_10mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-WV-20",
@@ -291,7 +309,7 @@
       "catalogDescription": "Wolverine research blend with supplied source documentation.",
       "productImage": "website-assets/labels/wolverine-20.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -300,7 +318,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-WV-20_Wolverine_20mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-TS-20",
@@ -317,7 +337,7 @@
       "catalogDescription": "Tesamorelin research material in a 20 mg labeled strength.",
       "productImage": "website-assets/labels/tesamorelin-20.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -326,7 +346,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-TS-20_Tesamorelin_20mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-MC-40",
@@ -344,7 +366,7 @@
       "catalogDescription": "MOTS-C research material in a 40 mg labeled strength.",
       "productImage": "website-assets/labels/mots-c-40.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -353,7 +375,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-MC-40_MOTS-C_40mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-ND-1000",
@@ -370,7 +394,7 @@
       "catalogDescription": "NAD+ research material in a 1000 mg labeled strength.",
       "productImage": "website-assets/labels/nad-1000.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -379,7 +403,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-ND-1000_NADPlus_1000mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-KP-10",
@@ -396,7 +422,7 @@
       "coaResult": "KPV 13.44 mg; purity 99.451%",
       "inventoryLotMatched": true,
       "websitePublished": false,
-      "notes": "Inventory lot match confirmed by Kynestra owner on December 12, 2026. Approved public documentation copy published.",
+      "notes": "Inventory lot match confirmed by Kynestra owner on December 12, 2026. Approved public documentation copy published. Current on-hand quantity is not present in the latest master inventory, so availability remains under review.",
       "catalogVisible": true,
       "catalogDescription": "KPV research material in a 10 mg labeled strength with supplied Janoshik documentation.",
       "productImage": "website-assets/labels/kpv-10.svg",
@@ -412,7 +438,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-KP-10_KPV_10mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-BP-10",
@@ -434,7 +462,7 @@
       "catalogDescription": "BPC-157 research material in a 10 mg labeled strength with supplied Janoshik documentation.",
       "productImage": "website-assets/labels/bpc-157-10.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -445,7 +473,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-BP-10_BPC-157_10mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-TM-20",
@@ -467,7 +497,7 @@
       "catalogDescription": "Thymulin research material in a 20 mg labeled strength with supplied Janoshik documentation.",
       "productImage": "website-assets/labels/thymulin-20.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -478,7 +508,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-TM-20_Thymulin_20mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-NS-10",
@@ -500,7 +532,7 @@
       "catalogDescription": "NA Semax research material in a 10 mg labeled strength with supplied Janoshik documentation.",
       "productImage": "website-assets/labels/na-semax-10.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -511,7 +543,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-NS-10_NA_Semax_10mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-NL-10",
@@ -533,7 +567,7 @@
       "catalogDescription": "NA Selank research material in a 10 mg labeled strength with supplied Janoshik documentation.",
       "productImage": "website-assets/labels/na-selank-10.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -546,7 +580,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-NL-10_NA_Selank_10mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-KP-30",
@@ -568,7 +604,7 @@
       "catalogDescription": "KPV research material in a 30 mg labeled strength with supplied Janoshik documentation.",
       "productImage": "website-assets/labels/kpv-30.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -579,7 +615,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-KP-30_KPV_30mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-CT-20",
@@ -601,7 +639,7 @@
       "catalogDescription": "Cartalax research material in a 20 mg labeled strength with supplied endotoxin documentation.",
       "productImage": "website-assets/labels/cartalax-20.svg",
       "priceUsd": null,
-      "available": false,
+      "available": true,
       "inquiryOnly": true,
       "labelFormatVersion": 2,
       "labelIncludesQr": false,
@@ -612,7 +650,9 @@
       "inventoryLotConfirmedOn": "2026-12-12",
       "publicCoaPath": "website-assets/coas/KYN-CT-20_Cartalax_20mg_PUBLIC_DOCUMENTATION_COPY.pdf",
       "publicCoaPublished": true,
-      "publicCoaPublishedOn": "2026-12-12"
+      "publicCoaPublishedOn": "2026-12-12",
+      "availabilityReviewDate": "2026-12-13",
+      "availabilitySource": "Latest master inventory; Photo Audit quantities authoritative"
     },
     {
       "id": "KYN-AX-10",
