@@ -171,7 +171,7 @@ function buildVial(product) {
   const face = el('div', 'vial-face');
   face.setAttribute('aria-hidden', 'true');
   const artwork = el('img', 'label-art');
-  artwork.src = `${product.labelSvg}?v=20261213-standard-labels`;
+  artwork.src = `${product.labelSvg}?v=20261213-visible-labels`;
   artwork.alt = '';
   artwork.loading = 'lazy';
   artwork.decoding = 'async';
