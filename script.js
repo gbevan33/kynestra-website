@@ -201,7 +201,7 @@ function productCard(product, options = {}) {
   const header = el('div', 'product-header');
   const title = el('h3');
   title.append(link(`./product.html?id=${encodeURIComponent(product.id)}`, '', publicName(product)));
-  const price = el('p', 'price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Price by request');
+  const price = el('p', 'price', Number.isFinite(product.priceUsd) ? `${product.priceLabel || 'Price'} ${money.format(product.priceUsd)}` : 'Price by request');
   header.append(title, price);
   const code = !usesCatalogCode(product) ? el('p', 'product-code', product.id) : null;
   const description = options.compact ? null : el('p', 'description', product.catalogDescription);
@@ -329,7 +329,7 @@ async function renderProductPage() {
     addDefinition(facts, 'Catalog code', product.id);
     addDefinition(facts, 'Labeled strength', product.strength);
     addDefinition(facts, 'Format', 'Lyophilized research vial');
-    addDefinition(facts, 'Price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Provided after request review');
+    addDefinition(facts, product.priceLabel || 'Price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Provided after request review');
     addDefinition(facts, 'Availability', availabilityStatus(product).label);
     content.append(facts);
 
