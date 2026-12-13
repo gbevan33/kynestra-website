@@ -170,25 +170,12 @@ function buildVial(product) {
 
   const face = el('div', 'vial-face');
   face.setAttribute('aria-hidden', 'true');
-  if (usesCatalogCode(product)) {
-    const artwork = el('div', 'label-art code-face');
-    const descriptor = /^KYN-3R-/.test(product.id) ? 'Triple Agonist' : 'Dual Agonist';
-    artwork.append(
-      el('span', 'face-brand', 'Kynestra Biosciences'),
-      el('strong', 'face-kind', descriptor),
-      el('strong', 'face-code', product.id),
-      el('span', 'face-use', 'For Research Use Only.'),
-      el('span', 'face-use', 'Not for human or veterinary use.')
-    );
-    face.append(artwork);
-  } else {
-    const artwork = el('img', 'label-art');
-    artwork.src = product.labelSvg;
-    artwork.alt = '';
-    artwork.loading = 'lazy';
-    artwork.decoding = 'async';
-    face.append(artwork);
-  }
+  const artwork = el('img', 'label-art');
+  artwork.src = product.labelSvg;
+  artwork.alt = '';
+  artwork.loading = 'lazy';
+  artwork.decoding = 'async';
+  face.append(artwork);
   view.append(face);
   label.append(view);
   return label;
