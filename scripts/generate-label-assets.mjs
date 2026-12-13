@@ -16,8 +16,10 @@ function escapeXml(value) {
 
 function fitNameFontSize(value) {
   const characters = String(value).trim().length;
-  const estimated = Math.floor(1060 / Math.max(1, characters * 0.6));
-  return Math.max(96, Math.min(158, estimated));
+  // The vial mockup shows the center section of the 40 mm wrap.
+  // Fit the complete product name inside that visible front panel.
+  const estimated = Math.floor(680 / Math.max(1, characters * 0.6));
+  return Math.max(72, Math.min(158, estimated));
 }
 
 function renderLabel(item) {
