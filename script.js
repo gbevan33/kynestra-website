@@ -54,8 +54,12 @@ function documentationStatus(product) {
   return { key: 'missing', label: 'Documentation not available' };
 }
 
+function isRequestable(product) {
+  return Boolean(product && product.catalogVisible === true && product.websitePublished === true && product.available === true);
+}
+
 function availabilityStatus(product) {
-  if (product.available && product.websitePublished) return { key: 'available', label: 'Available' };
+  if (isRequestable(product)) return { key: 'available', label: 'Available' };
   return { key: 'inquiry', label: 'Availability by review' };
 }
 
@@ -207,7 +211,8 @@ function productCard(product, options = {}) {
     add.textContent = 'Added';
     window.setTimeout(() => { add.textContent = original; }, 1200);
   });
-  actions.append(detail, add);
+  actions.append(detail);
+  if (isRequestable(product)) actions.append(add);
   details.append(meta, header);
   if (code) details.append(code);
   if (description) details.append(description);
@@ -221,8 +226,11 @@ async function renderFeatured() {
   if (!target) return;
   try {
     const registry = await getRegistry();
+    const visible = registry.products.filter(product => product.catalogVisible === true);
+    const count = document.querySelector('[data-catalog-count]');
+    if (count) count.textContent = String(visible.length);
     const preferred = ['KYN-KLOW-80', 'KYN-MC-40', 'KYN-KP-10', 'KYN-ND-1000'];
-    const products = preferred.map(id => registry.products.find(product => product.id === id)).filter(Boolean);
+    const products = preferred.map(id => visible.find(product => product.id === id && isRequestable(product))).filter(Boolean);
     target.replaceChildren(...products.map(product => productCard(product, { compact: true })));
   } catch {
     target.append(el('p', 'catalog-error', 'Featured materials could not be loaded.'));
@@ -339,7 +347,11 @@ async function renderProductPage() {
       window.setTimeout(() => { add.textContent = 'Add to research request'; }, 1400);
     });
     controls.append(quantityLabel, quantity, add);
-    content.append(controls, el('p', 'fine-print', 'Adding an item does not reserve inventory or create a purchase. Kynestra reviews availability and documentation before providing payment instructions.'));
+    if (isRequestable(product)) {
+      content.append(controls, el('p', 'fine-print', 'Adding an item does not reserve inventory or create a purchase. Kynestra reviews availability and documentation before providing payment instructions.'));
+    } else {
+      content.append(el('p', 'fine-print', 'This record is for documentation review only and is not currently available for requests.'));
+    }
     target.append(media, content);
 
     const documentPanel = document.getElementById('product-documentation');
@@ -419,7 +431,11 @@ async function renderRequest() {
     const registry = await getRegistry();
     const items = getRequest();
     target.textContent = '';
-    const rows = items.map(item => ({ ...item, product: registry.products.find(product => product.id === item.id) })).filter(item => item.product);
+    const rows = items.map(item => ({ ...item, product: registry.products.find(product => product.id === item.id) })).filter(item => isRequestable(item.product));
+    if (rows.length !== items.length) {
+      saveRequest(rows.map(({ id, quantity }) => ({ id, quantity })));
+      return;
+    }
     empty.hidden = rows.length > 0;
     submit.disabled = rows.length === 0;
     rows.forEach(item => {
@@ -499,6 +515,20 @@ function setupForms() {
         declaration: data.get('declaration') === 'on',
         items: form.dataset.kynestraForm === 'research-request' ? getRequest() : []
       };
+      if (payload.type === 'research-request') {
+        try {
+          const registry = await getRegistry();
+          const validItems = payload.items.filter(item => isRequestable(registry.products.find(product => product.id === item.id)));
+          if (!validItems.length || validItems.length !== payload.items.length) {
+            saveRequest(validItems);
+            status.textContent = 'Unavailable records have been removed. Please review your request before submitting again.';
+            return;
+          }
+        } catch {
+          status.textContent = 'Unable to check current records. Please try again later.';
+          return;
+        }
+      }
       const sent = await postInquiry(payload, status, button);
       if (sent) {
         if (payload.type === 'research-request') saveRequest([]);
