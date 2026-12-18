@@ -3,6 +3,7 @@
 const REGISTRY_URL = './website-assets/registry.json';
 const REQUEST_KEY = 'kynestra-research-request-v1';
 const INQUIRY_EMAIL = 'kynestrabio@gmail.com';
+const ACKNOWLEDGMENT_VERSION = 'RUO-2026-12-17-v1';
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 let registryPromise;
 
@@ -486,6 +487,10 @@ async function postInquiry(payload, status, button) {
     return true;
   } catch (error) {
     console.error(error);
+    if (payload.type === 'research-request') {
+      status.textContent = 'The request could not be recorded. Please try again later. No request has been approved.';
+      return false;
+    }
     status.textContent = 'Online delivery is not configured. Opening a prepared email instead.';
     return false;
   } finally {
@@ -513,9 +518,17 @@ function setupForms() {
         company_website: String(data.get('company_website') || ''),
         startedAt: Number(form.dataset.startedAt),
         declaration: data.get('declaration') === 'on',
+        ageConfirmed: data.get('ageConfirmed') === 'on',
+        acknowledgedName: String(data.get('acknowledgedName') || '').trim(),
+        acknowledgmentVersion: form.dataset.kynestraForm === 'research-request' ? ACKNOWLEDGMENT_VERSION : '',
         items: form.dataset.kynestraForm === 'research-request' ? getRequest() : []
       };
       if (payload.type === 'research-request') {
+        const normalizeName = value => value.trim().replace(/\s+/g, ' ').toLowerCase();
+        if (!payload.ageConfirmed || !payload.declaration || !payload.acknowledgedName || normalizeName(payload.acknowledgedName) !== normalizeName(payload.name)) {
+          status.textContent = 'Confirm age and research use, and type the same full name entered above.';
+          return;
+        }
         try {
           const registry = await getRegistry();
           const validItems = payload.items.filter(item => isRequestable(registry.products.find(product => product.id === item.id)));
@@ -536,6 +549,7 @@ function setupForms() {
         form.dataset.startedAt = String(Date.now());
         return;
       }
+      if (payload.type === 'research-request') return; // Do not bypass server-side acknowledgment recording.
       const lines = [
         `Name: ${payload.name}`,
         `Email: ${payload.email}`,

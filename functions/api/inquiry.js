@@ -1,5 +1,7 @@
 const MAX_MESSAGE = 1500;
 const MAX_ITEMS = 20;
+const ACKNOWLEDGMENT_VERSION = 'RUO-2026-12-17-v1';
+const normalizeName = value => value.trim().replace(/\s+/g, ' ').toLowerCase();
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -38,6 +40,13 @@ function formatMessage(payload, requestId) {
     `Shipping state: ${payload.shippingState || 'Not provided'}`,
     `Subject: ${payload.subject || 'Not provided'}`,
     `RUO declaration accepted: ${payload.declaration ? 'Yes' : 'Not applicable'}`,
+    ...(payload.type === 'research-request' ? [
+      `Age 21+ self-attestation: ${payload.ageConfirmed ? 'Yes' : 'No'}`,
+      `Acknowledged name: ${payload.acknowledgedName}`,
+      `Acknowledgment version: ${payload.acknowledgmentVersion}`,
+      `Acknowledgment received (UTC): ${payload.acknowledgedAt}`,
+      'Independent age, identity and research qualification verification: PENDING — do not approve until confirmed.'
+    ] : []),
     '',
     'Requested items:',
     payload.items.length ? payload.items.map(item => `- ${item.id} x ${item.quantity}`).join('\n') : 'None',
@@ -76,14 +85,18 @@ export async function onRequestPost(context) {
     subject: clean(body.subject, 100),
     message: clean(body.message, MAX_MESSAGE),
     declaration: body.declaration === true,
+    ageConfirmed: body.ageConfirmed === true,
+    acknowledgedName: clean(body.acknowledgedName, 120),
+    acknowledgmentVersion: clean(body.acknowledgmentVersion, 50),
+    acknowledgedAt: new Date().toISOString(),
     items: validItems(body.items)
   };
 
   if (!payload.name || !validEmail(payload.email)) return json({ error: 'Name and a valid email are required.' }, 400);
   if (payload.type === 'contact' && !payload.message) return json({ error: 'A message is required.' }, 400);
   if (payload.type === 'research-request') {
-    if (!payload.declaration || !payload.researchType || !payload.shippingState || !payload.items.length) {
-      return json({ error: 'Complete the research declaration and requested items.' }, 400);
+    if (!payload.ageConfirmed || !payload.declaration || !payload.acknowledgedName || normalizeName(payload.name) !== normalizeName(payload.acknowledgedName) || payload.acknowledgmentVersion !== ACKNOWLEDGMENT_VERSION || !payload.researchType || !payload.shippingState || !payload.items.length) {
+      return json({ error: 'Complete the age and research-use acknowledgment, matching typed name, and requested items.' }, 400);
     }
   }
 

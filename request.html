@@ -3,7 +3,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Prepare a Kynestra Biosciences research-material request for availability review.">
   <meta name="theme-color" content="#101a29"><title>Research Request | Kynestra Biosciences</title>
-  <link rel="stylesheet" href="./styles.css"><script defer src="./script.js"></script>
+  <link rel="stylesheet" href="./styles.css"><script defer src="./script.js?v=20261217-ack21"></script>
 </head><body data-page="request">
   <a class="skip" href="#main">Skip to content</a><div data-site-header></div>
   <main id="main">
@@ -24,7 +24,14 @@
           <label for="request-state">Shipping state</label><input id="request-state" name="shippingState" required maxlength="40" autocomplete="address-level1">
           <label for="request-message">Notes or documentation questions</label><textarea id="request-message" name="message" rows="5" maxlength="1500"></textarea>
           <div class="honeypot" aria-hidden="true"><label for="request-website">Website</label><input id="request-website" name="company_website" tabindex="-1" autocomplete="off"></div>
-          <div class="checkbox-row"><input id="request-declaration" name="declaration" type="checkbox" required><label for="request-declaration">I confirm that this request is for lawful research use only and not for human or veterinary use, consumption, diagnosis, treatment, or administration.</label></div>
+          <fieldset class="acknowledgment" style="border:1px solid #dce4e9;border-radius:8px;padding:16px;margin:16px 0">
+            <legend><strong>Age &amp; research-use acknowledgment</strong></legend>
+            <p class="fine-print">Read the <a href="./research-use.html" target="_blank" rel="noopener">full research-use declaration</a> (opens in a new tab). Your acknowledgment does not approve a request.</p>
+            <div class="checkbox-row"><input id="request-age" name="ageConfirmed" type="checkbox" required><label for="request-age">I confirm that I am 21 years of age or older.</label></div>
+            <div class="checkbox-row"><input id="request-declaration" name="declaration" type="checkbox" required><label for="request-declaration">I confirm that I am qualified and legally permitted to conduct the proposed lawful research and that these materials will not be used for human or veterinary use, consumption, administration, diagnosis, treatment, or personal use. I have read and acknowledge the research-use declaration.</label></div>
+            <label for="request-signature">Type your full name to acknowledge</label><input id="request-signature" name="acknowledgedName" maxlength="120" required autocomplete="off">
+            <p class="fine-print">Self-attestation does not independently verify age or identity. Qualification and age verification are required during review before approval. Do not upload identification here.</p>
+          </fieldset>
           <button class="button" type="submit">Submit research request</button>
           <p class="form-status" aria-live="polite"></p>
           <p class="fine-print">If approved, Kynestra will confirm availability, documentation, pricing, shipping, and payment instructions separately.</p>
