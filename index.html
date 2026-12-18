@@ -3,88 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Kynestra Biosciences research catalog with transparent documentation status and supplied COA source links.">
-  <meta property="og:title" content="Kynestra Biosciences | Documentation-first research materials">
-  <meta property="og:description" content="Browse research materials, review documentation status, and prepare a research request.">
+  <meta name="description" content="Explore Kynestra Biosciences research materials, product information and available Certificates of Analysis (COAs).">
+  <meta property="og:title" content="Kynestra Biosciences | Research Materials">
+  <meta property="og:description" content="Explore our research catalog, find product information and review available Certificates of Analysis.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#101a29">
   <title>Kynestra Biosciences | Research Catalog</title>
-  <link rel="stylesheet" href="./styles.css?v=20261213-agonists">
-  <script defer src="./script.js?v=20261213-visible-labels"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261217-molecular">
+  <script defer src="./script.js?v=20261217-catalog-consistency"></script>
 </head>
 <body data-page="home">
   <a class="skip" href="#main">Skip to content</a>
   <div data-site-header></div>
   <main id="main">
-    <section class="hero">
+    <section class="hero home-hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Documentation-first research materials</p>
-          <h1>Precision begins<br>with <em>clarity.</em></h1>
-          <p class="lead">Browse the Kynestra research catalog, review supplied documentation sources, and prepare one organized request for the materials relevant to your work.</p>
+          <p class="eyebrow">Welcome to Kynestra Biosciences</p>
+          <h1>Research starts <em>here.</em></h1>
+          <p class="lead">Explore our collection of research materials, find straightforward product information, and access available Certificates of Analysis (COAs) in one place.</p>
           <div class="hero-actions">
-            <a class="button" href="./catalog.html">Explore the catalog</a>
-            <a class="text-link light" href="./coa.html">Search documentation</a>
+            <a class="button" href="./catalog.html">Browse the catalog</a>
+            <a class="text-link light" href="./coa.html">View COAs</a>
           </div>
         </div>
-        <aside class="hero-panel" aria-label="Kynestra catalog principles">
-          <p class="panel-kicker">Built for verification</p>
-          <h2>See the record before the request.</h2>
-          <ul class="check-list">
-            <li>Product-level source links</li>
-            <li>Clear lot-match status</li>
-            <li>One multi-product request</li>
-          </ul>
-        </aside>
+        <figure class="hero-molecular-art">
+          <img src="./website-assets/branding/molecular-hero.webp" alt="Abstract illustration of glass molecular spheres in deep blue and silver" width="1200" height="800" fetchpriority="high">
+        </figure>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Catalog highlights">
-      <div class="wrap trust-grid">
-        <span><strong>24</strong> catalog records</span>
-        <span><strong>Public</strong> documentation access</span>
-        <span><strong>Clear</strong> review status</span>
-        <span><strong>RUO</strong> research use only</span>
+    <section class="trust-strip" aria-label="Catalog information">
+      <div class="wrap trust-grid home-trust-grid">
+        <span><strong data-catalog-count>Searchable</strong> catalog records</span>
+        <span><strong>COAs</strong> where available</span>
+        <span><strong>For research use only</strong> — not for human or veterinary use</span>
       </div>
     </section>
 
-    <section class="wrap section">
+    <section class="wrap home-collections" aria-labelledby="home-collections-title">
+      <h2 id="home-collections-title">Explore by collection</h2>
+      <nav aria-label="Browse research collections" class="home-collection-grid">
+        <a href="./catalog.html?category=peptides">Peptide research <span aria-hidden="true">›</span></a>
+        <a href="./catalog.html?category=metabolic">Metabolic research <span aria-hidden="true">›</span></a>
+        <a href="./catalog.html?category=cellular">Cellular research <span aria-hidden="true">›</span></a>
+        <a href="./catalog.html?category=blends">Research blends <span aria-hidden="true">›</span></a>
+        <a href="./catalog.html?category=bioregulators">Bioregulators <span aria-hidden="true">›</span></a>
+      </nav>
+    </section>
+    <section class="wrap section home-featured">
       <div class="section-heading split-heading">
-        <div><p class="eyebrow">Featured materials</p><h2>Start with the catalog</h2></div>
-        <a class="text-link" href="./catalog.html">View all research materials</a>
+        <h2>Featured materials</h2>
+        <a class="text-link" href="./catalog.html">View the full catalog</a>
       </div>
       <div id="featured-products" class="grid compact-grid" aria-live="polite"></div>
     </section>
 
-    <section class="section shaded">
-      <div class="wrap">
-        <div class="section-heading centered-heading">
-          <p class="eyebrow">Documentation workflow</p>
-          <h2>Three checks, clearly separated</h2>
-          <p class="muted large-muted">A source report, an inventory lot match, and availability are different facts. Kynestra shows them separately.</p>
+    <section class="section shaded home-documentation" aria-labelledby="home-coa-title">
+      <div class="wrap home-info-row">
+        <div>
+          <h2 id="home-coa-title">Documentation when you need it.</h2>
+          <p>Available Certificates of Analysis are linked to individual material records. Review the laboratory findings, reported results and inventory lot-match status before relying on a document.</p>
         </div>
-        <div class="process-grid">
-          <article class="process-card"><span>01</span><h3>Review the record</h3><p>Open the supplied COA source or laboratory verification portal from the product record.</p></article>
-          <article class="process-card"><span>02</span><h3>Check lot status</h3><p>Confirm whether the displayed report has been matched to the inventory lot currently offered.</p></article>
-          <article class="process-card"><span>03</span><h3>Prepare a request</h3><p>Add one or more materials and quantities to a research request for availability review.</p></article>
-        </div>
+        <a class="button ghost" href="./coa.html">Explore the COA library</a>
       </div>
     </section>
 
-    <section class="wrap section category-section">
-      <div class="section-heading"><p class="eyebrow">Browse by collection</p><h2>Find the right record faster</h2></div>
-      <div class="category-grid">
-        <a href="./catalog.html?category=metabolic"><span>Metabolic research</span><small>GLP/GIP and related records</small></a>
-        <a href="./catalog.html?category=blends"><span>Research blends</span><small>Multi-component labeled materials</small></a>
-        <a href="./catalog.html?category=cellular"><span>Cellular research</span><small>Mitochondrial and cofactor records</small></a>
-        <a href="./catalog.html?category=bioregulators"><span>Bioregulators</span><small>Short-chain research materials</small></a>
-      </div>
-    </section>
-
-    <section class="section deep-section">
+    <section class="section deep-section home-contact">
       <div class="wrap cta-row">
-        <div><p class="eyebrow">Research request</p><h2>Build one organized material list.</h2><p>Add products as you browse. Payment is not collected on this website.</p></div>
-        <a class="button" href="./request.html">View research request</a>
+        <div><h2>Have a question?</h2><p>We're here to help with catalog information, documentation and general inquiries.</p></div>
+        <a class="button" href="./contact.html">Contact Kynestra</a>
       </div>
     </section>
   </main>
