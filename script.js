@@ -127,7 +127,7 @@ function injectShell() {
             <a href="./faq.html" ${page === 'faq' ? 'aria-current="page"' : ''}>FAQ</a>
             <a href="./contact.html" ${page === 'contact' ? 'aria-current="page"' : ''}>Contact</a>
           </nav>
-          <a class="request-link" href="./request.html" ${page === 'request' ? 'aria-current="page"' : ''}>Request <span data-request-count hidden>0</span></a>
+          <a class="request-link" href="./request.html" ${page === 'request' ? 'aria-current="page"' : ''}>Cart <span data-request-count hidden>0</span></a>
         </div>
       </header>`;
     const menu = header.querySelector('.menu-button');
@@ -145,7 +145,7 @@ function injectShell() {
       <footer class="site-footer">
         <div class="wrap footer-grid">
           <div class="footer-brand"><span class="monogram">K</span><p>Kynestra Biosciences<br><small>Documentation-first research materials</small></p></div>
-          <div><h2>Catalog</h2><a href="./catalog.html">Research catalog</a><a href="./coa.html">COA library</a><a href="./request.html">Research request</a></div>
+          <div><h2>Catalog</h2><a href="./catalog.html">Research catalog</a><a href="./coa.html">COA library</a><a href="./request.html">Cart</a></div>
           <div><h2>Company</h2><a href="./about.html">About Kynestra</a><a href="./quality.html">Quality & documentation</a><a href="./contact.html">Contact</a></div>
           <div><h2>Help</h2><a href="./faq.html">FAQ</a><a href="./shipping-payment.html">Shipping & payment</a><a href="./returns.html">Returns & issues</a></div>
           <div><h2>Legal</h2><a href="./research-use.html">Research-use declaration</a><a href="./terms.html">Terms</a><a href="./privacy.html">Privacy</a></div>
@@ -195,7 +195,7 @@ function productCard(product, options = {}) {
   const header = el('div', 'product-header');
   const title = el('h3');
   title.append(link(`./product.html?id=${encodeURIComponent(product.id)}`, '', publicName(product)));
-  const price = el('p', 'price', Number.isFinite(product.priceUsd) ? `${product.priceLabel || 'Price'} ${money.format(product.priceUsd)}` : 'Price by request');
+  const price = el('p', 'price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Price by request');
   header.append(title, price);
   const code = !usesCatalogCode(product) ? el('p', 'product-code', product.id) : null;
   const description = options.compact ? null : el('p', 'description', product.catalogDescription);
@@ -204,7 +204,7 @@ function productCard(product, options = {}) {
   statusRow.append(el('span', `status ${doc.key}`, doc.label), el('span', 'availability', availabilityStatus(product).label));
   const actions = el('div', 'card-actions');
   const detail = link(`./product.html?id=${encodeURIComponent(product.id)}`, 'button ghost', 'View details');
-  const add = el('button', 'button secondary', 'Add to request');
+  const add = el('button', 'button secondary', 'Add to cart');
   add.type = 'button';
   add.addEventListener('click', () => {
     addToRequest(product.id);
@@ -327,12 +327,12 @@ async function renderProductPage() {
     addDefinition(facts, 'Catalog code', product.id);
     addDefinition(facts, 'Labeled strength', product.strength);
     addDefinition(facts, 'Format', 'Lyophilized research vial');
-    addDefinition(facts, product.priceLabel || 'Price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Provided after request review');
+    addDefinition(facts, 'Price', Number.isFinite(product.priceUsd) ? money.format(product.priceUsd) : 'Provided after request review');
     addDefinition(facts, 'Availability', availabilityStatus(product).label);
     content.append(facts);
 
     const controls = el('div', 'product-request-controls');
-    const quantityLabel = el('label', '', 'Requested quantity');
+    const quantityLabel = el('label', '', 'Quantity');
     quantityLabel.htmlFor = 'product-quantity';
     const quantity = el('input');
     quantity.id = 'product-quantity';
@@ -340,16 +340,16 @@ async function renderProductPage() {
     quantity.min = '1';
     quantity.max = '100';
     quantity.value = '1';
-    const add = el('button', 'button', 'Add to research request');
+    const add = el('button', 'button', 'Add to cart');
     add.type = 'button';
     add.addEventListener('click', () => {
       addToRequest(product.id, quantity.value);
-      add.textContent = 'Added to request';
-      window.setTimeout(() => { add.textContent = 'Add to research request'; }, 1400);
+      add.textContent = 'Added to cart';
+      window.setTimeout(() => { add.textContent = 'Add to cart'; }, 1400);
     });
     controls.append(quantityLabel, quantity, add);
     if (isRequestable(product)) {
-      content.append(controls, el('p', 'fine-print', 'Adding an item does not reserve inventory or create a purchase. Kynestra reviews availability and documentation before providing payment instructions.'));
+      content.append(controls, el('p', 'fine-print', 'Adding an item to your cart does not reserve inventory or create a purchase. Kynestra reviews availability and documentation before providing payment instructions.'));
     } else {
       content.append(el('p', 'fine-print', 'This record is for documentation review only and is not currently available for requests.'));
     }
@@ -534,7 +534,7 @@ function setupForms() {
           const validItems = payload.items.filter(item => isRequestable(registry.products.find(product => product.id === item.id)));
           if (!validItems.length || validItems.length !== payload.items.length) {
             saveRequest(validItems);
-            status.textContent = 'Unavailable records have been removed. Please review your request before submitting again.';
+            status.textContent = 'Unavailable records have been removed. Please review your cart before submitting again.';
             return;
           }
         } catch {
