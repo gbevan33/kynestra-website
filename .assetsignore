@@ -7,3 +7,14 @@ functions/
 scripts/
 worker.js
 wrangler.jsonc
+
+# Never publish build state, version-control metadata, or local secrets.
+.git/
+.git
+.wrangler/
+node_modules/
+.env*
+.dev.vars*
+*.pem
+*.key
+*.map
